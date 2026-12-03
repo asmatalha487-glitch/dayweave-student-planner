@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Scheduling rules (reschedule, insertEvent, progress, generatePlan) live in pure `src/lib/schedule.ts`, tested in `src/test/schedule.test.ts`; UI only renders state. Why: logic stays testable.
+- Demo (/demo) and personal planner (/planner) state is kept in localStorage via `usePlanner`; no accounts yet. Why: judges explore without sign-up.
+- The 3D hero clock is CSS 3D transforms, not three.js. Why: lightweight, SSR-safe.
